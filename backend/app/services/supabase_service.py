@@ -354,16 +354,27 @@ class DepotPartiesHybride:
         self.synchroniser_etat_partie_supabase(partie)
 
         humain = next((j for j in partie.joueurs if j.est_humain), None)
-        if humain is None or self.client is None:
-            return {"succes_debloques": [], "victoire_humain": False}
+        camp_gagnant = partie.camp_vainqueur
+        if humain is None:
+            return {
+                "victoire_humain": False,
+                "camp_vainqueur": camp_gagnant.value if camp_gagnant else None,
+                "nouveaux_succes": [],
+            }
 
         joueur_id = partie.hote_id
-        camp_gagnant = partie.camp_vainqueur
         est_creature = humain.role == RolePersonnage.CREATURE
         victoire_humain = (
             (camp_gagnant == CampPartie.CREATURES and est_creature)
             or (camp_gagnant == CampPartie.CITOYENS and not est_creature)
         )
+
+        if self.client is None:
+            return {
+                "victoire_humain": victoire_humain,
+                "camp_vainqueur": camp_gagnant.value if camp_gagnant else None,
+                "nouveaux_succes": [],
+            }
 
         nouveaux_succes: list[dict[str, Any]] = []
 
