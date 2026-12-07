@@ -315,7 +315,7 @@ export function FinDePartie({
 
       <ModalProfil
         ouvert={modalProfilLocal}
-        joueurId={humain?.id || "00000000-0000-0000-0000-000000000001"}
+        joueurId={partie.hote_id}
         nomAffiche={humain?.nom_affiche}
         onFermer={() => setModalProfilLocal(false)}
       />

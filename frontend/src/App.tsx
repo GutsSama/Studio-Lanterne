@@ -119,7 +119,7 @@ export default function App() {
 
       <ModalProfil
         ouvert={modalProfilOuvert}
-        joueurId={humain?.id}
+        joueurId={partie.hote_id}
         nomAffiche={humain?.nom_affiche}
         onFermer={() => setModalProfilOuvert(false)}
       />

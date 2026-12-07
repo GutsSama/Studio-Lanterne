@@ -327,6 +327,7 @@ def serialiser_partie_pour_humain(partie: EtatPartie) -> dict[str, Any]:
 
     return {
         "id": str(partie.id),
+        "hote_id": str(partie.hote_id),
         "statut": partie.statut.value,
         "phase_actuelle": partie.phase_actuelle.value,
         "tour_actuel": partie.tour_actuel,
