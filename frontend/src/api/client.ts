@@ -42,6 +42,9 @@ async function requete<T>(chemin: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  reveillerServeur: () =>
+    fetch(`${BASE}/health`).catch(() => {}),
+
   creerPartie: (req: CreerPartieRequete) =>
     requete<EtatPartiePublic>("/api/parties", { method: "POST", body: JSON.stringify(req) }),
 
