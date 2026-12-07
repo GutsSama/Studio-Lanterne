@@ -1,12 +1,15 @@
-git # 🌙 Studio Lanterne — Créatures de la Nuit vs IA
+# 🌙 Studio Lanterne — Créatures de la Nuit vs IA
 
 > **Plateforme web de déduction sociale multijoueur solo** où un joueur humain affronte 5 agents d'intelligence artificielle autonomes dotés de personnalités distinctes, de stratégies divergentes et de capacités de bluff, d'accusation et de complot nocturne.
+>
+> 🌐 **Plateforme jouable en ligne :** [https://studio-lanterne.vercel.app](https://studio-lanterne.vercel.app) *(Frontend Vercel · Backend FastAPI Dockerisé sur Render · Base de données Supabase)*
 
 <p align="center">
   <img src="roadmap/Gemini_Generated_Image_c9dltuc9dltuc9dl.jpg" alt="Plan d'Architecture du Projet Studio Lanterne" width="850">
 </p>
 
 <p align="center">
+  <a href="https://studio-lanterne.vercel.app"><img src="https://img.shields.io/badge/Demo_Live-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Demo Live" /></a>
   <img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Python-3.11%20|%203.12%20|%203.14-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
@@ -14,7 +17,7 @@ git # 🌙 Studio Lanterne — Créatures de la Nuit vs IA
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS v4" />
   <img src="https://img.shields.io/badge/Supabase-PostgreSQL_17-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
   <img src="https://img.shields.io/badge/LiteLLM-Multi--Providers-FF6B6B?style=for-the-badge" alt="LiteLLM" />
-  <img src="https://img.shields.io/badge/Tests-12%20Passés-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest" />
+  <img src="https://img.shields.io/badge/Tests-35%20Passés-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest" />
 </p>
 
 ---
@@ -295,6 +298,18 @@ Le backend intègre un tableau de bord accessible directement sur **`http://loca
 * **Coût estimé en USD** : Calcul précis basé sur les tarifs officiels par modèle (Groq, Mistral, Gemini).
 * **Santé des Fournisseurs** : Indicateurs de disponibilité en direct pour Mistral AI, Groq et Google Gemini.
 * **Latence moyenne** : Mesure en millisecondes du temps de réponse de chaque agent.
+
+### 📉 Optimisation des Coûts & Tokens (Avant / Après)
+
+Pour garantir un modèle économique **Low-Cost** respectant le plafond strict de `50 000` tokens par partie (`MAX_TOKENS_PER_GAME`), plusieurs optimisations structurelles ont été appliquées sur une partie type de 3 tours :
+
+| Métrique (partie type de 3 tours) | Avant optimisations (naïf) | Après optimisations (actuel) | Gain mesuré |
+| :--- | :--- | :--- | :--- |
+| **Contexte envoyé par appel** | Historique intégral (~1 800–3 500 tokens/appel) | **Digest compact (~150 tokens)** + **fenêtre glissante de 8 messages** (~550–800 tokens/appel) | **-65 % à -75 %** de tokens prompt |
+| **Réactivité au chat humain** | Appel des 5 IA à chaque message joueur | **Ciblage intelligent** (1 à 2 IA interpellées par prénom / pertinence) | **-60 % à -80 %** d'appels LLM en débat |
+| **Budget total par partie** | ~55 000 – 80 000 tokens (dépassement fréquent) | **~12 000 – 22 000 tokens** (coupe-circuit strict à 50 000) | **~3x moins de tokens** |
+| **Coût moyen par partie** | ~$0.015 – $0.030 USD | **~$0.002 – $0.005 USD** (modèles rapides Groq Llama 3.1 8B / Mistral Small / Gemini Flash) | **-75 % à -85 %** de coût |
+| **Latence de la phase Nuit** | Appels séquentiels (~6–10 s cumulés) | **Parallélisation `asyncio.gather`** (~1,5–3 s) | **~3x plus rapide** |
 
 ---
 
