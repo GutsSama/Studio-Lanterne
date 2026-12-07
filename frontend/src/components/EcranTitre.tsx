@@ -5,6 +5,7 @@ import { SpritePersonnage, definirGenreJoueur, obtenirGenreJoueur, type GenreJou
 import { ModalAuth } from "./ModalAuth";
 import { ModalProfil } from "./ModalProfil";
 import { audio } from "../game/audio";
+import { api } from "../api/client";
 import { supabase } from "../api/supabase";
 
 const PRESENTATION: ReadonlyArray<{ archetype: ArchetypeIA; nom: string; trait: string }> = [
@@ -48,6 +49,11 @@ export function EcranTitre({ occupe, erreur, onCommencer }: Props) {
   const [sonMuet, setSonMuet] = useState(audio.estMuet());
 
   const nomValide = nom.trim().length >= 2 && nom.trim().length <= 30;
+
+  useEffect(() => {
+    // Pré-réveille le backend Render dès l'arrivée sur l'écran titre
+    void api.reveillerServeur();
+  }, []);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
