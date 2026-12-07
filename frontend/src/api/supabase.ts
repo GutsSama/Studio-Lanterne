@@ -1,14 +1,18 @@
 import { createClient } from "@supabase/supabase-js";
 
-const SUPABASE_URL =
-  (import.meta.env.VITE_SUPABASE_URL as string | undefined) ??
-  "https://ystwejtoqjbeqwspjgog.supabase.co";
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? "";
+const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? "";
 
-const SUPABASE_ANON_KEY =
-  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ??
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzdHdlanRvcWpiZXF3c3BqZ29nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2OTMyNzEsImV4cCI6MjEwOTI2OTI3MX0.qZ-AeQjpdgKeaU1H1-OCx8DKtgqTFsjBTRqbHI_szIs";
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  console.warn(
+    "[Supabase] Variables VITE_SUPABASE_URL ou VITE_SUPABASE_ANON_KEY manquantes dans .env.",
+  );
+}
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+export const supabase = createClient(
+  SUPABASE_URL || "https://placeholder.supabase.co",
+  SUPABASE_ANON_KEY || "placeholder-anon-key",
+);
 
 export interface ProfilUtilisateur {
   id: string;
