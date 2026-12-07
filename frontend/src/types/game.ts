@@ -109,6 +109,7 @@ export interface InformationsRoleHumain {
 /** État de la partie filtré pour l'humain. */
 export interface EtatPartiePublic {
   id: UUID;
+  hote_id?: UUID;
   statut: StatutPartie;
   phase_actuelle: PhasePartie;
   tour_actuel: number;
