@@ -215,6 +215,7 @@ export function FinDePartie({
   const campHumain = humain?.role === "creature" ? "creatures" : "citoyens";
   const victoire = camp === campHumain;
   const survivantsCitoyens = partie.joueurs.filter((j) => j.est_vivant && j.role !== "creature");
+  const survivantsCreatures = partie.joueurs.filter((j) => j.est_vivant && j.role === "creature");
 
   useEffect(() => {
     if (victoire) {
@@ -236,10 +237,19 @@ export function FinDePartie({
     <div className="fixed inset-0 z-9999 flex items-center justify-center bg-encre/85 backdrop-blur-xs p-4">
       <div className="panneau animate-apparaitre flex w-full max-w-2xl flex-col items-center gap-5 p-8 text-center shadow-2xl">
         {camp === "creatures" && (
-          <div className="flex items-end justify-center gap-4">
-            <div className="w-20 drop-shadow-[0_0_15px_rgba(180,32,42,0.9)]">
-              <LoupAnime className="w-full" />
-            </div>
+          <div className="flex flex-wrap items-end justify-center gap-4">
+            {survivantsCreatures.length > 0 ? (
+              survivantsCreatures.map((c) => (
+                <div key={c.id} className="flex flex-col items-center drop-shadow-[0_0_15px_rgba(180,32,42,0.9)]">
+                  <SpritePersonnage joueur={c} loupSiCreature className="w-16 sm:w-20" />
+                  <span className="font-pixel text-[7px] text-sang mt-0.5">{prenom(c.nom_affiche)}</span>
+                </div>
+              ))
+            ) : (
+              <div className="w-20 drop-shadow-[0_0_15px_rgba(180,32,42,0.9)]">
+                <LoupAnime className="w-full" />
+              </div>
+            )}
             {survivantsCitoyens.map((s) => (
               <div key={s.id} className="flex flex-col items-center drop-shadow-[0_0_12px_rgba(180,32,42,0.6)]">
                 <SpritePersonnage joueur={s} effraye className="w-16 sm:w-20" />
